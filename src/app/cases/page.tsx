@@ -15,7 +15,8 @@ const allCases = [
         description: "Sistema completo de gestão de leads e pipeline de vendas. Desenvolvido para resolver o gargalo de perda de leads e aumentar o controle do processo comercial.",
         tech: ["React", "Node.js", "Supabase", "n8n"],
         image: "/img/CRM.jpg",
-        linkSlug: "crm-vendas"
+        linkSlug: "crm-vendas",
+        liveUrl: "https://crmsolarled.com/login"
     },
     {
         title: "Site Institucional - Advocacia",
@@ -76,7 +77,15 @@ export default function CasesPage() {
 
                     <div className="grid md:grid-cols-2 gap-8">
                         {allCases.map((project, index) => (
-                            <Link key={index} href={`/cases/${project.linkSlug}`}>
+                            <Link 
+                                key={index} 
+                                href={`/cases/${project.linkSlug}`}
+                                onClick={() => {
+                                    if (project.liveUrl) {
+                                        window.open(project.liveUrl, "_blank");
+                                    }
+                                }}
+                            >
                                 <motion.div
                                     initial={{ opacity: 0, y: 40 }}
                                     animate={{ opacity: 1, y: 0 }}

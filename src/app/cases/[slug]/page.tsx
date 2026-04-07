@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, Variants } from "framer-motion";
-import { ArrowLeft, MessageCircle } from "lucide-react";
+import { ArrowLeft, MessageCircle, ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
 import { use } from "react";
 
@@ -18,6 +18,7 @@ const caseDetails: Record<string, {
     solution: string;
     tech: string[];
     result: string;
+    liveUrl?: string;
 }> = {
     "crm-vendas": {
         title: "CRM de Automação Comercial",
@@ -25,7 +26,8 @@ const caseDetails: Record<string, {
         problem: "A empresa perdia dezenas de leads semanalmente devido à falta de acompanhamento e planilhas desorganizadas. Não havia previsibilidade de vendas e a equipe comercial gastava horas com atividades manuais.",
         solution: "Desenvolvimento de um CRM totalmente sob medida com painel administrativo em React e Node.js. O sistema automatiza a entrada de leads, distribui para os corretores e notifica a gestão de negócios parados há muito tempo.",
         tech: ["React", "Node.js", "Supabase", "n8n"],
-        result: "Em 3 meses de uso, a perda de leads caiu para 0%, e a equipe aumentou sua taxa de conversão em 35% apenas por ter o follow-up automatizado."
+        result: "Em 3 meses de uso, a perda de leads caiu para 0%, e a equipe aumentou sua taxa de conversão em 35% apenas por ter o follow-up automatizado.",
+        liveUrl: "https://crmsolarled.com/login"
     },
     "site-advogado": {
         title: "Site Institucional - Advocacia",
@@ -197,6 +199,20 @@ export default function CaseDetailPage({ params }: { params: Promise<{ slug: str
                                     ))}
                                 </div>
                             </div>
+
+                            {data.liveUrl && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: 0.7 }}
+                                >
+                                    <Link href={data.liveUrl} target="_blank" className="block">
+                                        <Button variant="outline" className="w-full gap-2 border-neutral-700 text-white hover:bg-neutral-800 transition-colors">
+                                            <ExternalLink className="w-4 h-4" /> Acessar Projeto Ao Vivo
+                                        </Button>
+                                    </Link>
+                                </motion.div>
+                            )}
 
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}

@@ -14,7 +14,7 @@ const featuredProjects = [
         tech: ["React", "Node.js", "Supabase", "n8n"],
         image: "/img/CRM.jpg",
         linkSlug: "crm-vendas",
-        liveUrl: "#"
+        liveUrl: "https://crmsolarled.com/login"
     },
     {
         title: "Site Institucional - Advocacia",
@@ -61,7 +61,15 @@ export const Projects = () => {
 
             <div className="space-y-12">
                 {featuredProjects.map((project, index) => (
-                    <Link key={index} href={`/cases/${project.linkSlug}`}>
+                    <Link 
+                        key={index} 
+                        href={`/cases/${project.linkSlug}`}
+                        onClick={() => {
+                            if (project.liveUrl && project.liveUrl !== "#") {
+                                window.open(project.liveUrl, "_blank");
+                            }
+                        }}
+                    >
                         <motion.div
                             initial={{ opacity: 0, y: 50 }}
                             whileInView={{ opacity: 1, y: 0 }}
