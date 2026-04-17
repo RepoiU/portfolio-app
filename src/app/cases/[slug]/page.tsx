@@ -13,7 +13,9 @@ import { use } from "react";
 
 const caseDetails: Record<string, {
     title: string;
+    badge?: string;
     image: string;
+    internalImage?: string;
     problem: string;
     solution: string;
     tech: string[];
@@ -22,7 +24,8 @@ const caseDetails: Record<string, {
 }> = {
     "crm-vendas": {
         title: "CRM de Automação Comercial",
-        image: "/img/CRM.jpg",
+        image: "/img/CRM.png",
+        internalImage: "/img/CRM_2.png",
         problem: "A empresa perdia dezenas de leads semanalmente devido à falta de acompanhamento e planilhas desorganizadas. Não havia previsibilidade de vendas e a equipe comercial gastava horas com atividades manuais.",
         solution: "Desenvolvimento de um CRM totalmente sob medida com painel administrativo em React e Node.js. O sistema automatiza a entrada de leads, distribui para os corretores e notifica a gestão de negócios parados há muito tempo.",
         tech: ["React", "Node.js", "Supabase", "n8n"],
@@ -31,6 +34,7 @@ const caseDetails: Record<string, {
     },
     "site-advogado": {
         title: "Site Institucional - Advocacia",
+        badge: "Projeto Pessoal",
         image: "/img/Advogado.jpg",
         problem: "Escritório de advocacia recebia muito tráfego mas pouquíssimos contatos qualificados. Os visitantes ficavam confusos com as áreas de atuação e a maioria saía sem entrar em contato.",
         solution: "Landing page de alta conversão com foco em uma única dor por seção. Botões flutuantes para o WhatsApp, formulário inteligente de qualificação e design premium que transmite credibilidade e autoridade profissional.",
@@ -39,6 +43,7 @@ const caseDetails: Record<string, {
     },
     "chatbot-inteligente": {
         title: "Chatbot Inteligente",
+        badge: "Projeto Pessoal",
         image: "/img/Chat_bot.jpg",
         problem: "Equipe de atendimento sobrecarregada com perguntas repetitivas e leads frios. Os contatos qualificados se perdiam no volume, e o tempo de resposta ultrapassava 24 horas.",
         solution: "Chatbot com IA integrado ao WhatsApp via n8n e OpenAI. Ele qualifica os leads automaticamente, responde perguntas frequentes, coleta informações e encaminha apenas os contatos quentes para a equipe comercial em tempo real.",
@@ -47,6 +52,7 @@ const caseDetails: Record<string, {
     },
     "plataforma-saas": {
         title: "Plataforma SaaS",
+        badge: "Em Desenvolvimento",
         image: "/img/SaaS.jpg",
         problem: "O cliente precisava escalar seu negócio digital mas não tinha uma plataforma própria. Dependia de ferramentas genéricas que não atendiam as necessidades específicas do modelo de assinatura.",
         solution: "Plataforma SaaS completa com dashboard analítico interativo, gestão de assinaturas via Stripe, automações de marketing por e-mail e painel administrativo com métricas em tempo real.",
@@ -95,14 +101,21 @@ export default function CaseDetailPage({ params }: { params: Promise<{ slug: str
                         </Link>
                     </motion.div>
 
-                    <motion.h1
+                    <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: 0.1 }}
-                        className="text-3xl md:text-5xl font-bold mb-6"
+                        className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6"
                     >
-                        {data.title}
-                    </motion.h1>
+                        <h1 className="text-3xl md:text-5xl font-bold">
+                            {data.title}
+                        </h1>
+                        {data.badge && (
+                            <span className="w-fit px-4 py-1.5 text-sm font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/20 rounded-full">
+                                {data.badge}
+                            </span>
+                        )}
+                    </motion.div>
 
                     {/* Hero Image */}
                     <motion.div
@@ -156,6 +169,26 @@ export default function CaseDetailPage({ params }: { params: Promise<{ slug: str
                                     {data.solution}
                                 </p>
                             </motion.div>
+
+                            {/* Internal Image */}
+                            {data.internalImage && (
+                                <motion.div
+                                    custom={1.5}
+                                    variants={fadeUp}
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: true, margin: "-50px" }}
+                                    className="relative w-full aspect-video rounded-3xl overflow-hidden bg-neutral-900 border border-neutral-800"
+                                >
+                                    <Image
+                                        src={data.internalImage}
+                                        alt={`Visão Interna - ${data.title}`}
+                                        fill
+                                        className="object-cover"
+                                        sizes="(max-width: 768px) 100vw, 800px"
+                                    />
+                                </motion.div>
+                            )}
 
                             {/* O Resultado */}
                             <motion.div

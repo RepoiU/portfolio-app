@@ -12,7 +12,7 @@ const featuredProjects = [
         title: "CRM de Automação Comercial",
         description: "Sistema completo de gestão de leads e pipeline de vendas. Desenvolvido para resolver o gargalo de perda de leads e aumentar o controle do processo comercial.",
         tech: ["React", "Node.js", "Supabase", "n8n"],
-        image: "/img/CRM.jpg",
+        image: "/img/CRM.png",
         linkSlug: "crm-vendas",
         liveUrl: "https://crmsolarled.com/login"
     },
@@ -22,6 +22,7 @@ const featuredProjects = [
         tech: ["Next.js", "Tailwind", "Framer Motion", "SEO"],
         image: "/img/Advogado.jpg",
         linkSlug: "site-advogado",
+        badge: "Projeto Pessoal",
         liveUrl: "#"
     },
     {
@@ -30,6 +31,7 @@ const featuredProjects = [
         tech: ["n8n", "OpenAI", "WhatsApp API", "Webhooks"],
         image: "/img/Chat_bot.jpg",
         linkSlug: "chatbot-inteligente",
+        badge: "Projeto Pessoal",
         liveUrl: "#"
     },
     {
@@ -38,6 +40,7 @@ const featuredProjects = [
         tech: ["React", "Node.js", "Firebase", "Stripe"],
         image: "/img/SaaS.jpg",
         linkSlug: "plataforma-saas",
+        badge: "Em Desenvolvimento",
         liveUrl: "#"
     }
 ];
@@ -92,7 +95,14 @@ export const Projects = () => {
                             </div>
 
                             <div className="relative z-10 space-y-6">
-                                <h3 className="text-2xl md:text-3xl font-bold text-white">{project.title}</h3>
+                                <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                                    <h3 className="text-2xl md:text-3xl font-bold text-white">{project.title}</h3>
+                                    {project.badge && (
+                                        <span className="w-fit px-3 py-1 text-xs font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/20 rounded-full">
+                                            {project.badge}
+                                        </span>
+                                    )}
+                                </div>
                                 <p className="text-neutral-400 text-lg leading-relaxed">
                                     {project.description}
                                 </p>
